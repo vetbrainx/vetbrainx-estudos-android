@@ -1,0 +1,21 @@
+name: Sugestão
+description: Uma ideia para o aplicativo ou para o baralho inicial
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: A ideia
+      description: >-
+        O que você propõe e que problema de estudo isso resolve.
+        Cartões novos do baralho inicial entram com id novo (append-only),
+        pergunta direta, resposta, explicação do porquê e tags.
+    validations:
+      required: true
+  - type: textarea
+    id: posse
+    attributes:
+      label: Relação com a posse vitalícia
+      description: >-
+        A ideia exige conta, nuvem ou rede? Neste projeto, dados de quem
+        estuda ficam no aparelho — sugestões que respeitam isso têm caminho.
