@@ -1,0 +1,27 @@
+# Gradle / Android
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.iml
+.idea/
+*.apk
+*.aab
+*.ap_
+.kotlin/
+*.hprof
+hs_err_pid*
+replay_pid*
+# Assinatura — nunca versionar
+*.jks
+*.keystore
+keystore.properties
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.swp
+# Esquemas do Room (app/schemas/) SÃO versionados de propósito:
+# são a base das migrações. Não ignorar.
