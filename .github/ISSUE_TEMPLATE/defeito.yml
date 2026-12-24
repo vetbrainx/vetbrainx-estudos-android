@@ -1,0 +1,23 @@
+name: Defeito
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+      description: O que você fez, o que esperava e o que aconteceu de fato.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do aplicativo e do Android
+      placeholder: "ex.: 1.3.0, Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: dados
+    attributes:
+      label: Seus dados foram afetados?
+      description: Progresso, cartões ou notas sumiram ou mudaram? Não cole dados pessoais nem o arquivo exportado.
