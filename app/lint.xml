@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuração do Android Lint.
+  Filosofia: erro trava (abortOnError), aviso orienta. Itens rebaixados
+  aqui têm motivo registrado — nada é silenciado sem explicação.
+-->
+<lint>
+    <!-- Textos da UI ainda estão em Kotlin (migração para strings.xml é
+         trabalho da frente de UI); avisar, não travar. -->
+    <issue id="HardcodedText" severity="warning" />
+    <!-- Dependências são atualizadas via Dependabot + catálogo de versões,
+         com revisão humana; o lint não precisa repetir o aviso. -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <!-- Acessibilidade é regra da casa: descrição ausente é erro. -->
+    <issue id="ContentDescription" severity="error" />
+    <!-- Backup já é tratado em res/xml (banco + legado incluídos). -->
+    <issue id="DataExtractionRules" severity="warning" />
+</lint>
