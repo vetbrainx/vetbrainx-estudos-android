@@ -1,0 +1,196 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "10fc6927b09dcbbb7bee0a770f690d40",
+    "entities": [
+      {
+        "tableName": "cartoes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `frente` TEXT NOT NULL, `verso` TEXT NOT NULL, `tema` TEXT NOT NULL, `explicacao` TEXT NOT NULL DEFAULT '', `dificuldadeBase` INTEGER NOT NULL DEFAULT 3, `intervaloDias` INTEGER NOT NULL, `proximaRevisaoMillis` INTEGER NOT NULL, `acertos` INTEGER NOT NULL, `erros` INTEGER NOT NULL, `estabilidadeDias` REAL NOT NULL DEFAULT 0.0, `dificuldadeAdaptada` REAL NOT NULL DEFAULT -1.0, `sequenciaAcertos` INTEGER NOT NULL DEFAULT 0, `lapsos` INTEGER NOT NULL DEFAULT 0, `ultimaRevisaoMillis` INTEGER NOT NULL DEFAULT 0, `tempoMedioRespostaMillis` INTEGER NOT NULL DEFAULT 0, `confiancaMedia` REAL NOT NULL DEFAULT 0.0, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frente",
+            "columnName": "frente",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verso",
+            "columnName": "verso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tema",
+            "columnName": "tema",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "explicacao",
+            "columnName": "explicacao",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "dificuldadeBase",
+            "columnName": "dificuldadeBase",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "3"
+          },
+          {
+            "fieldPath": "intervaloDias",
+            "columnName": "intervaloDias",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proximaRevisaoMillis",
+            "columnName": "proximaRevisaoMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acertos",
+            "columnName": "acertos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "erros",
+            "columnName": "erros",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estabilidadeDias",
+            "columnName": "estabilidadeDias",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0.0"
+          },
+          {
+            "fieldPath": "dificuldadeAdaptada",
+            "columnName": "dificuldadeAdaptada",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "-1.0"
+          },
+          {
+            "fieldPath": "sequenciaAcertos",
+            "columnName": "sequenciaAcertos",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "lapsos",
+            "columnName": "lapsos",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "ultimaRevisaoMillis",
+            "columnName": "ultimaRevisaoMillis",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "tempoMedioRespostaMillis",
+            "columnName": "tempoMedioRespostaMillis",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "confiancaMedia",
+            "columnName": "confiancaMedia",
+            "affinity": "REAL",
+            "notNull": true,
+            "defaultValue": "0.0"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cartoes_tema",
+            "unique": false,
+            "columnNames": [
+              "tema"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cartoes_tema` ON `${TABLE_NAME}` (`tema`)"
+          },
+          {
+            "name": "index_cartoes_proximaRevisaoMillis",
+            "unique": false,
+            "columnNames": [
+              "proximaRevisaoMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cartoes_proximaRevisaoMillis` ON `${TABLE_NAME}` (`proximaRevisaoMillis`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "plano_estudo",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `metaDiariaCartoes` INTEGER NOT NULL, `diasSemana` TEXT NOT NULL, `minutosPorSessao` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metaDiariaCartoes",
+            "columnName": "metaDiariaCartoes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diasSemana",
+            "columnName": "diasSemana",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minutosPorSessao",
+            "columnName": "minutosPorSessao",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '10fc6927b09dcbbb7bee0a770f690d40')"
+    ]
+  }
+}
