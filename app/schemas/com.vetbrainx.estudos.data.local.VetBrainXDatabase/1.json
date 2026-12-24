@@ -1,0 +1,133 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "bbfb4830daa8f29a87983522b682af5c",
+    "entities": [
+      {
+        "tableName": "cartoes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `frente` TEXT NOT NULL, `verso` TEXT NOT NULL, `tema` TEXT NOT NULL, `intervaloDias` INTEGER NOT NULL, `proximaRevisaoMillis` INTEGER NOT NULL, `acertos` INTEGER NOT NULL, `erros` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frente",
+            "columnName": "frente",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "verso",
+            "columnName": "verso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tema",
+            "columnName": "tema",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "intervaloDias",
+            "columnName": "intervaloDias",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "proximaRevisaoMillis",
+            "columnName": "proximaRevisaoMillis",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acertos",
+            "columnName": "acertos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "erros",
+            "columnName": "erros",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cartoes_tema",
+            "unique": false,
+            "columnNames": [
+              "tema"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cartoes_tema` ON `${TABLE_NAME}` (`tema`)"
+          },
+          {
+            "name": "index_cartoes_proximaRevisaoMillis",
+            "unique": false,
+            "columnNames": [
+              "proximaRevisaoMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cartoes_proximaRevisaoMillis` ON `${TABLE_NAME}` (`proximaRevisaoMillis`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "plano_estudo",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `metaDiariaCartoes` INTEGER NOT NULL, `diasSemana` TEXT NOT NULL, `minutosPorSessao` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metaDiariaCartoes",
+            "columnName": "metaDiariaCartoes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diasSemana",
+            "columnName": "diasSemana",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minutosPorSessao",
+            "columnName": "minutosPorSessao",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'bbfb4830daa8f29a87983522b682af5c')"
+    ]
+  }
+}
